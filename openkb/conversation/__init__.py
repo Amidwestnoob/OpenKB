@@ -1,0 +1,65 @@
+"""Transport-neutral closed conversation materialization."""
+
+from openkb.conversation.authority import apply_verified_claims
+from openkb.conversation.manifest import (
+    Manifest,
+    ManifestConflictError,
+    ManifestError,
+    check_compile_budget,
+    load_manifest,
+    mark_compiled,
+    register_documents,
+    save_manifest,
+    select_compile_inputs,
+    verify_manifest,
+)
+from openkb.conversation.materialize import (
+    DuplicateTurnError,
+    OversizeTurnError,
+    clean_text,
+    deduplicate_turns,
+    materialize_window,
+    recover_uncompiled,
+    render_document,
+    split_turns,
+    truncate_with_digest,
+)
+from openkb.conversation.models import (
+    CompileReceipt,
+    CompileReceiptMetadata,
+    ConversationTurn,
+    ConversationWindow,
+    DocumentRef,
+    TruncationResult,
+    WindowRecord,
+)
+
+__all__ = [
+    "CompileReceipt",
+    "CompileReceiptMetadata",
+    "ConversationTurn",
+    "ConversationWindow",
+    "DocumentRef",
+    "TruncationResult",
+    "WindowRecord",
+    "DuplicateTurnError",
+    "OversizeTurnError",
+    "Manifest",
+    "ManifestError",
+    "ManifestConflictError",
+    "apply_verified_claims",
+    "check_compile_budget",
+    "clean_text",
+    "deduplicate_turns",
+    "load_manifest",
+    "mark_compiled",
+    "materialize_window",
+    "recover_uncompiled",
+    "register_documents",
+    "render_document",
+    "save_manifest",
+    "select_compile_inputs",
+    "split_turns",
+    "truncate_with_digest",
+    "verify_manifest",
+]
